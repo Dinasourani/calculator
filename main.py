@@ -1,24 +1,17 @@
 from logic import Login
 import tkinter as tk
 
-
 login = Login()
 
 root = tk.Tk()
 root.title("Calculator")
-root.geometry("300x450")
+root.geometry("300x400")
 
 
-# -----------------------------
-# نمایشگر
-# -----------------------------
-entry = tk.Entry(root, width=20)
+entry = tk.Entry(root, width=25)
 entry.grid(row=0, column=0, columnspan=4)
 
 
-# -----------------------------
-# توابع
-# -----------------------------
 def press(value):
     entry.insert(tk.END, value)
 
@@ -32,74 +25,33 @@ def calculat():
     entry.delete(0, tk.END)
     entry.insert(0, str(result))
 
-    login.save_history()
-
-
-def show_history():
-    print(login.load_history())
+    login.save_history(expression,result)
 
 
 def clear():
     entry.delete(0, tk.END)
 
 
-# -----------------------------
-# دکمه‌ها
-# -----------------------------
-btn1 = tk.Button(root, text="1", width=10, height=3, command=lambda: press("1"))
-btn1.grid(row=1, column=0)
-
-btn2 = tk.Button(root, text="2", width=10, height=3, command=lambda: press("2"))
-btn2.grid(row=1, column=1)
-
-btn3 = tk.Button(root, text="3", width=10, height=3, command=lambda: press("3"))
-btn3.grid(row=1, column=2)
-
-btn_mul = tk.Button(root, text="*", width=10, height=3, command=lambda: press("*"))
-btn_mul.grid(row=1, column=3)
+def show_history():
+    print(login.load_history())
 
 
-btn4 = tk.Button(root, text="4", width=10, height=3, command=lambda: press("4"))
-btn4.grid(row=2, column=0)
+# ---------------- Buttons ----------------
 
-btn5 = tk.Button(root, text="5", width=10, height=3, command=lambda: press("5"))
-btn5.grid(row=2, column=1)
+buttons = [
+    ("7",1,0),("8",1,1),("9",1,2),("*",1,3),
+    ("4",2,0),("5",2,1),("6",2,2),("-",2,3),
+    ("1",3,0),("2",3,1),("3",3,2),("+",3,3),
+    ("0",4,1),("/",4,2),
+]
 
-btn6 = tk.Button(root, text="6", width=10, height=3, command=lambda: press("6"))
-btn6.grid(row=2, column=2)
+for (text, r, c) in buttons:
+    tk.Button(root, text=text, width=5, height=2,
+              command=lambda t=text: press(t)).grid(row=r, column=c)
 
-btn_minus = tk.Button(root, text="-", width=10, height=3, command=lambda: press("-"))
-btn_minus.grid(row=2, column=3)
-
-
-btn7 = tk.Button(root, text="7", width=10, height=3, command=lambda: press("7"))
-btn7.grid(row=3, column=0)
-
-btn8 = tk.Button(root, text="8", width=10, height=3, command=lambda: press("8"))
-btn8.grid(row=3, column=1)
-
-btn9 = tk.Button(root, text="9", width=10, height=3, command=lambda: press("9"))
-btn9.grid(row=3, column=2)
-
-btn_plus = tk.Button(root, text="+", width=10, height=3, command=lambda: press("+"))
-btn_plus.grid(row=3, column=3)
-
-
-btn_equal = tk.Button(root, text="=", width=10, height=3, command=calculat)
-btn_equal.grid(row=4, column=0)
-
-btn0 = tk.Button(root, text="0", width=10, height=3, command=lambda: press("0"))
-btn0.grid(row=4, column=1)
-
-btn_div = tk.Button(root, text="/", width=10, height=3, command=lambda: press("/"))
-btn_div.grid(row=4, column=2)
-
-btn_clear = tk.Button(root, text="C", width=10, height=3, command=clear)
-btn_clear.grid(row=4, column=3)
-
-
-btn_history = tk.Button(root, text="history", width=10, height=3, command=show_history)
-btn_history.grid(row=5, column=1)
+tk.Button(root, text="=", width=5, height=2, command=calculat).grid(row=4, column=0)
+tk.Button(root, text="C", width=5, height=2, command=clear).grid(row=4, column=3)
+tk.Button(root, text="history", command=show_history).grid(row=5, column=1)
 
 
 root.mainloop()
